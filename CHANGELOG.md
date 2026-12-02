@@ -2,6 +2,12 @@
 
 La numeración sigue las etiquetas (*tags*) de GitHub, que son las versiones archivadas en Zenodo. El DOI de concepto [10.5281/zenodo.23422993](https://doi.org/10.5281/zenodo.23422993) (citar «todas las versiones») resuelve siempre a la más reciente.
 
+## [1.7] · 2026-12-02 · DOI de versión: se anota al publicar la *release* v1.7 en Zenodo
+
+### Cuaderno de bolsillo
+- `Vibraciones_cuaderno_de_bolsillo.pdf`: cuaderno de 48 páginas en formato media carta con el resumen de las unidades 1 a 8 (fórmulas, figuras, problemas resueltos con esquemas, problemas por resolver con las respuestas aparte), formulario, constantes, normas, glosario con referencias cruzadas, símbolos, lecturas con DOI y los códigos QR del portal y del DOI. Nueva sección «Para llevar» en el índice.
+- `herramientas/add_cuaderno.py` añade (de forma idempotente) la sección del índice.
+
 ## [1.6] · 2026-11-25 · DOI de versión: se anota al publicar la *release* v1.6 en Zenodo
 
 ### Apoyo a los proyectos finales
