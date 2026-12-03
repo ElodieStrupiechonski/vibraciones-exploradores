@@ -2,7 +2,12 @@
 
 La numeración sigue las etiquetas (*tags*) de GitHub, que son las versiones archivadas en Zenodo. El DOI de concepto [10.5281/zenodo.23422993](https://doi.org/10.5281/zenodo.23422993) (citar «todas las versiones») resuelve siempre a la más reciente.
 
-## [1.8] · 2026-12-03 · DOI de versión: se anota al publicar la *release* v1.8 en Zenodo
+## [1.8.1] · 2026-12-03 · DOI de versión: se anota al publicar la *release* v1.8.1 en Zenodo
+
+### Menú
+- Menú: la barra superior (pantallas de menos de 1180 px, antes 1360 px) ocupa todo el ancho, queda fija al desplazarse y trae «⌂ Inicio», «☰ Temario», anterior/siguiente y el nombre de la página. Antes sólo había un botón flotante y para volver al inicio había que abrir el temario.
+
+## [1.8] · 2026-12-03 · DOI de versión: [10.5281/zenodo.24791546](https://doi.org/10.5281/zenodo.24791546)
 
 ### Estructura y pestañas del navegador (alineadas con el portal de Teoría Electromagnética)
 - Ícono propio (`favicon.svg`, PNG de 16, 32, 180, 192 y 512 px, `site.webmanifest`), `theme-color` y vista previa `og-image.png` en las 27 páginas.

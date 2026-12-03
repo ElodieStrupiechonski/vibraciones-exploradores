@@ -350,7 +350,7 @@
   <div class="cred">
     <div class="h">Créditos y cómo citar</div>
     <div style="line-height:1.5;margin-top:3px"><b>Autoría:</b> Elodie Strupiechonski (ENES Juriquilla, UNAM · ORCID <a href="https://orcid.org/0000-0001-8991-8499">0000-0001-8991-8499</a>) y Andrés de Luna Bugallo (CFATA, UNAM · ORCID <a href="https://orcid.org/0000-0002-7591-5235">0000-0002-7591-5235</a>). Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</div>
-    <div style="line-height:1.5;margin-top:6px;background:var(--ice2);border-left:4px solid var(--steel);border-radius:4px;padding:7px 10px;font-style:italic">Strupiechonski, E., &amp; de Luna Bugallo, A. (2026). Vibraciones: exploradores interactivos (Versión 1.8) [Recurso educativo abierto]. UNAM, ENES Juriquilla. DOI: <a href="https://doi.org/10.5281/zenodo.23422993" style="color:inherit">10.5281/zenodo.23422993</a>.</div>
+    <div style="line-height:1.5;margin-top:6px;background:var(--ice2);border-left:4px solid var(--steel);border-radius:4px;padding:7px 10px;font-style:italic">Strupiechonski, E., &amp; de Luna Bugallo, A. (2026). Vibraciones: exploradores interactivos (Versión 1.8.1) [Recurso educativo abierto]. UNAM, ENES Juriquilla. DOI: <a href="https://doi.org/10.5281/zenodo.23422993" style="color:inherit">10.5281/zenodo.23422993</a>.</div>
   </div>
 </footer>
 
@@ -596,7 +596,7 @@ dibujar();
 <style>
   :root{--nv-w:272px}
   body{margin-top:0!important}
-  @media (min-width:1360px){ body{margin-left:var(--nv-w)!important} }
+  @media (min-width:1180px){ body{margin-left:var(--nv-w)!important} }
   .nvside{position:fixed;top:0;left:0;bottom:0;width:var(--nv-w);z-index:9999;display:flex;flex-direction:column;
     background:var(--card,#fff);border-right:1px solid var(--line,#e2dcc9);
     font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:14px;color:var(--ink,#1a1a1a);
@@ -623,15 +623,18 @@ dibujar();
   .nv-lista a.nv-aqui{background:var(--bg,#f4f1ea);border-left-color:var(--accent,var(--orange,#C1571B));font-weight:700}
   .nv-nada{padding:10px;font-size:12.5px;color:var(--muted,var(--grey,#5a5a5a))}
   .nv-pie{padding:8px 14px;border-top:1px solid var(--line,#e2dcc9);font-size:11px;color:var(--muted,var(--grey,#5a5a5a))}
-  .nv-boton{display:none;position:fixed;top:10px;left:10px;z-index:10000;gap:6px}
+  .nv-boton{display:none;position:fixed;top:0;left:0;right:0;height:52px;padding:7px 10px;box-sizing:border-box;align-items:center;z-index:10000;gap:6px;
+    background:var(--card,#fff);border-bottom:1px solid var(--line,#e2dcc9);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .nv-tit{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px Arial,sans-serif;color:var(--muted,#5a5a5a);padding-left:6px}
+  @media (max-width:560px){.nv-tit{display:none} .nv-boton{justify-content:flex-start}}
   .nv-boton a,.nv-boton button{display:flex;align-items:center;justify-content:center;height:38px;min-width:38px;padding:0 10px;
     border:1px solid var(--line,#e2dcc9);border-radius:9px;background:var(--card,#fff);color:var(--ink,#1a1a1a);
-    font:600 14px Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+    font:600 14px Arial,sans-serif;text-decoration:none;cursor:pointer}
   .nv-boton [aria-disabled="true"]{opacity:.3;pointer-events:none}
   .nv-velo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:10001}
   .nv-cierra{display:none;position:absolute;top:10px;right:10px;width:32px;height:32px;border:1px solid var(--line,#e2dcc9);border-radius:8px;background:var(--card,#fff);color:inherit;font-size:16px;cursor:pointer}
-  @media (max-width:1359px){
-    body{margin-top:56px!important}
+  @media (max-width:1179px){
+    body{margin-top:60px!important}
     .nvside{transform:translateX(-102%);width:min(320px,88vw)}
     .nvside.abierto{transform:none;z-index:10002}
     .nv-cierra{display:block}
@@ -692,8 +695,8 @@ dibujar();
   </div>
   <div class="nv-pie">Teclas (fuera de los controles): ← anterior · → siguiente · / buscar · Esc cerrar</div>
 </nav>
-<div class="nv-boton"><button id="nv-abre" aria-controls="nvside" aria-expanded="false">☰ Temario</button>
-  <a id="nv-ant2" href="#" aria-label="Anterior">‹</a><a id="nv-sig2" href="#" aria-label="Siguiente">›</a></div>
+<div class="nv-boton"><a id="nv-inicio" href="index.html" aria-label="Ir al inicio">⌂ Inicio</a><button id="nv-abre" aria-controls="nvside" aria-expanded="false">☰ Temario</button>
+  <a id="nv-ant2" href="#" aria-label="Anterior">‹</a><a id="nv-sig2" href="#" aria-label="Siguiente">›</a><span class="nv-tit" id="nv-tit"></span></div>
 <div class="nv-velo" id="nv-velo"></div>
 <script>
 (function(){
@@ -720,6 +723,7 @@ dibujar();
     document.getElementById('nv-nada').style.display=tot?'none':'block';});
   bus.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){var v=lista.querySelector('a[data-nv]:not([style*="none"])');if(v)location.href=v.href;}
     if(e.key==='Escape'){bus.value='';bus.dispatchEvent(new Event('input'));bus.blur();cambia(false);}});
+  if(k>=0)document.getElementById('nv-tit').textContent=dat[aqui].t;
   var abre=document.getElementById('nv-abre'), velo=document.getElementById('nv-velo');
   function cambia(on){side.classList.toggle('abierto',on);abre.setAttribute('aria-expanded',on?'true':'false');}
   abre.addEventListener('click',function(){cambia(!side.classList.contains('abierto'));});
@@ -729,7 +733,7 @@ dibujar();
     var t=(e.target.tagName||'').toUpperCase();
     if(e.key==='Escape'){cambia(false);return;}
     if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||t==='BUTTON'||t==='A'||t==='SUMMARY'||e.target.isContentEditable||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return;
-    if(e.key==='/'){e.preventDefault();if(innerWidth<1360)cambia(true);bus.focus();return;}
+    if(e.key==='/'){e.preventDefault();if(innerWidth<1180)cambia(true);bus.focus();return;}
     if(k<0) return;
     if(e.key==='ArrowLeft'&&k>0) location.href=orden[k-1];
     if(e.key==='ArrowRight'&&k<orden.length-1) location.href=orden[k+1];

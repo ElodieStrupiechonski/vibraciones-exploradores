@@ -12,7 +12,7 @@ Electromagnética. Idempotente. Uso: python3 integra2.py CARPETA
 """
 import json, os, re, sys, html
 D = sys.argv[1]; esc = lambda s: html.escape(s, quote=True)
-VERSION, FECHA = "1.8", "2026-12-03"
+VERSION, FECHA = "1.8.1", "2026-12-03"
 BASE = "https://elodiestrupiechonski.github.io/vibraciones-exploradores/"
 DOI = "10.5281/zenodo.23422993"
 tp = os.path.join(D, "temario.json"); T = json.load(open(tp, encoding="utf-8")); P = T["paginas"]
@@ -143,7 +143,7 @@ NAV = f"""{INI}
 <style>
   :root{{--nv-w:272px}}
   body{{margin-top:0!important}}
-  @media (min-width:1360px){{ body{{margin-left:var(--nv-w)!important}} }}
+  @media (min-width:1180px){{ body{{margin-left:var(--nv-w)!important}} }}
   .nvside{{position:fixed;top:0;left:0;bottom:0;width:var(--nv-w);z-index:9999;display:flex;flex-direction:column;
     background:var(--card,#fff);border-right:1px solid var(--line,#e2dcc9);
     font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:14px;color:var(--ink,#1a1a1a);
@@ -170,15 +170,18 @@ NAV = f"""{INI}
   .nv-lista a.nv-aqui{{background:var(--bg,#f4f1ea);border-left-color:var(--accent,var(--orange,#C1571B));font-weight:700}}
   .nv-nada{{padding:10px;font-size:12.5px;color:var(--muted,var(--grey,#5a5a5a))}}
   .nv-pie{{padding:8px 14px;border-top:1px solid var(--line,#e2dcc9);font-size:11px;color:var(--muted,var(--grey,#5a5a5a))}}
-  .nv-boton{{display:none;position:fixed;top:10px;left:10px;z-index:10000;gap:6px}}
+  .nv-boton{{display:none;position:fixed;top:0;left:0;right:0;height:52px;padding:7px 10px;box-sizing:border-box;align-items:center;z-index:10000;gap:6px;
+    background:var(--card,#fff);border-bottom:1px solid var(--line,#e2dcc9);box-shadow:0 2px 8px rgba(0,0,0,.08)}}
+  .nv-tit{{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px Arial,sans-serif;color:var(--muted,#5a5a5a);padding-left:6px}}
+  @media (max-width:560px){{.nv-tit{{display:none}} .nv-boton{{justify-content:flex-start}}}}
   .nv-boton a,.nv-boton button{{display:flex;align-items:center;justify-content:center;height:38px;min-width:38px;padding:0 10px;
     border:1px solid var(--line,#e2dcc9);border-radius:9px;background:var(--card,#fff);color:var(--ink,#1a1a1a);
-    font:600 14px Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}}
+    font:600 14px Arial,sans-serif;text-decoration:none;cursor:pointer}}
   .nv-boton [aria-disabled="true"]{{opacity:.3;pointer-events:none}}
   .nv-velo{{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:10001}}
   .nv-cierra{{display:none;position:absolute;top:10px;right:10px;width:32px;height:32px;border:1px solid var(--line,#e2dcc9);border-radius:8px;background:var(--card,#fff);color:inherit;font-size:16px;cursor:pointer}}
-  @media (max-width:1359px){{
-    body{{margin-top:56px!important}}
+  @media (max-width:1179px){{
+    body{{margin-top:60px!important}}
     .nvside{{transform:translateX(-102%);width:min(320px,88vw)}}
     .nvside.abierto{{transform:none;z-index:10002}}
     .nv-cierra{{display:block}}
@@ -204,8 +207,8 @@ NAV = f"""{INI}
   </div>
   <div class="nv-pie">Teclas (fuera de los controles): ← anterior · → siguiente · / buscar · Esc cerrar</div>
 </nav>
-<div class="nv-boton"><button id="nv-abre" aria-controls="nvside" aria-expanded="false">☰ Temario</button>
-  <a id="nv-ant2" href="#" aria-label="Anterior">‹</a><a id="nv-sig2" href="#" aria-label="Siguiente">›</a></div>
+<div class="nv-boton"><a id="nv-inicio" href="index.html" aria-label="Ir al inicio">⌂ Inicio</a><button id="nv-abre" aria-controls="nvside" aria-expanded="false">☰ Temario</button>
+  <a id="nv-ant2" href="#" aria-label="Anterior">‹</a><a id="nv-sig2" href="#" aria-label="Siguiente">›</a><span class="nv-tit" id="nv-tit"></span></div>
 <div class="nv-velo" id="nv-velo"></div>
 <script>
 (function(){{
@@ -232,6 +235,7 @@ NAV = f"""{INI}
     document.getElementById('nv-nada').style.display=tot?'none':'block';}});
   bus.addEventListener('keydown',function(e){{e.stopPropagation();if(e.key==='Enter'){{var v=lista.querySelector('a[data-nv]:not([style*="none"])');if(v)location.href=v.href;}}
     if(e.key==='Escape'){{bus.value='';bus.dispatchEvent(new Event('input'));bus.blur();cambia(false);}}}});
+  if(k>=0)document.getElementById('nv-tit').textContent=dat[aqui].t;
   var abre=document.getElementById('nv-abre'), velo=document.getElementById('nv-velo');
   function cambia(on){{side.classList.toggle('abierto',on);abre.setAttribute('aria-expanded',on?'true':'false');}}
   abre.addEventListener('click',function(){{cambia(!side.classList.contains('abierto'));}});
@@ -241,7 +245,7 @@ NAV = f"""{INI}
     var t=(e.target.tagName||'').toUpperCase();
     if(e.key==='Escape'){{cambia(false);return;}}
     if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||t==='BUTTON'||t==='A'||t==='SUMMARY'||e.target.isContentEditable||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey) return;
-    if(e.key==='/'){{e.preventDefault();if(innerWidth<1360)cambia(true);bus.focus();return;}}
+    if(e.key==='/'){{e.preventDefault();if(innerWidth<1180)cambia(true);bus.focus();return;}}
     if(k<0) return;
     if(e.key==='ArrowLeft'&&k>0) location.href=orden[k-1];
     if(e.key==='ArrowRight'&&k<orden.length-1) location.href=orden[k+1];
@@ -306,7 +310,7 @@ for f in htmls:
     assert s.count("</body>") == 1 and s.count("</head>") == 1, f
     s = s.replace("</head>", seo(f) + MOVIL + "</head>", 1)
     s = s.replace("</body>", NAV + "</body>", 1)
-    s = re.sub(r"\(Versión 1\.[0-9]+\)", "(Versión %s)" % VERSION, s)
+    s = re.sub(r"\(Versión 1\.[0-9]+(?:\.[0-9]+)?\)", "(Versión %s)" % VERSION, s)
     open(p, "w", encoding="utf-8").write(s)
 
 # ------------------------------------------------------------------------------------------------ 4. índice
@@ -334,7 +338,7 @@ for u in T["unidades"]:
         cuerpo += '<div class="nota"><b>Sin explorador todavía:</b> %s.</div>\n' % esc(u["pendientes"])
     s = pat.sub(lambda m: m.group(1) + cuerpo + m.group(3), s, count=1)
 s = s.replace("la barra superior permite saltar entre exploradores (teclas ← y →) y abrir el temario desde cualquier página.",
-              "el panel lateral permite saltar entre exploradores (teclas ← y →), buscar por nombre (tecla /) y ver el temario completo desde cualquier página; en pantallas de menos de 1360 px se abre con «☰ Temario», para que las gráficas conserven su tamaño.")
+              "el panel lateral permite saltar entre exploradores (teclas ← y →), buscar por nombre (tecla /) y ver el temario completo desde cualquier página; en pantallas de menos de 1180 px se abre con «☰ Temario», para que las gráficas conserven su tamaño.")
 s = s.replace("Unidad 6 · temas 6.3–6.4 · Pilar 10", "Unidad 6 · temas 6.1, 6.2 y 6.4 · Pilar 10").replace("Unidad 2 · tema 2.3 · Pilar 4", "Unidad 2 · tema 2.3 (fricción seca) · Pilar 4")
 def _card_extra(f, eti, chip):
     p = P[f]; sw = p["swatch"]
@@ -429,7 +433,7 @@ open(os.path.join(D, "README.md"), "w", encoding="utf-8").write(README)
 def zen(a):
     a = a.replace("Colección de doce exploradores interactivos", "Colección de diecinueve exploradores interactivos y un tutorial de medición").replace("Colección de dieciséis exploradores", "Colección de diecinueve exploradores")
     if "analogías electromecánicas" not in a:
-        a = a.replace(" Recurso educativo abierto.", " La versión 1.8 unifica la estructura del índice con la del portal de Teoría Electromagnética y añade íconos y títulos de pestaña. La versión 1.7 añade el cuaderno de bolsillo en PDF. La versión 1.6 añade cuatro herramientas de apoyo a los proyectos (sensores del teléfono, rigidez, bobina e imán, análisis de datos). La versión 1.5 añade una autoevaluación con problemas de las unidades 1 a 8 para preparar el examen final. La versión 1.4 añade esfuerzos normales y cortantes directos en una unión con pernos (U5), pérdida por transmisión sonora de un panel (U6) y campo libre, campo reverberante y cámaras anecoicas (U6). Recurso educativo abierto.", 1)
+        a = a.replace(" Recurso educativo abierto.", " La versión 1.8.1 corrige el menú en pantallas angostas (barra superior fija con «Inicio»). La versión 1.8 unifica la estructura del índice con la del portal de Teoría Electromagnética y añade íconos y títulos de pestaña. La versión 1.7 añade el cuaderno de bolsillo en PDF. La versión 1.6 añade cuatro herramientas de apoyo a los proyectos (sensores del teléfono, rigidez, bobina e imán, análisis de datos). La versión 1.5 añade una autoevaluación con problemas de las unidades 1 a 8 para preparar el examen final. La versión 1.4 añade esfuerzos normales y cortantes directos en una unión con pernos (U5), pérdida por transmisión sonora de un panel (U6) y campo libre, campo reverberante y cámaras anecoicas (U6). Recurso educativo abierto.", 1)
         a = a.replace(" La versión 1.4 añade", " La versión 1.3 añade analogías electromecánicas (U2), transmisibilidad, aislamiento y desbalance rotatorio (U6), extracción de parámetros modales de una función de respuesta en frecuencia (U7), ensayo de choque y espectro de respuesta (U7) y un tutorial para medir un decaimiento libre con Phyphox y analizarlo en Python (U7). Recurso educativo abierto.", 1)
     return a
 cambia(".zenodo.json", zen)
