@@ -4,6 +4,9 @@ La numeración sigue las etiquetas (*tags*) de GitHub, que son las versiones arc
 
 ## [1.8.1] · 2026-12-03 · DOI de versión: se anota al publicar la *release* v1.8.1 en Zenodo
 
+### Libro de bolsillo
+- El «cuaderno de bolsillo» pasa a llamarse «libro de bolsillo» y tiene su propio DOI ([10.5281/zenodo.24792886](https://doi.org/10.5281/zenodo.24792886)). Nuevos `Libro_Vibraciones_digital.pdf` y `Libro_Vibraciones_cuadernillo.pdf` (portada azul, coautoría y licencia CC BY-NC-SA 4.0); el índice enlaza ambos y lleva la forma de citar. `Vibraciones_cuaderno_de_bolsillo.pdf` queda solo como archivo histórico.
+
 ### Menú
 - Menú: la barra superior (pantallas de menos de 1180 px, antes 1360 px) ocupa todo el ancho, queda fija al desplazarse y trae «⌂ Inicio», «☰ Temario», anterior/siguiente y el nombre de la página. Antes sólo había un botón flotante y para volver al inicio había que abrir el temario.
 
