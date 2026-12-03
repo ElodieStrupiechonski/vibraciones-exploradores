@@ -230,7 +230,7 @@
 <link rel="canonical" href="https://elodiestrupiechonski.github.io/vibraciones-exploradores/edo3_interactivo.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Exploradores de Vibraciones (UNAM)">
-<meta property="og:title" content="Dinámica de la partícula">
+<meta property="og:title" content="Dinámica de la partícula · Explorador interactivo · Vibraciones">
 <meta property="og:description" content="Al arrastrar la masa se ve el diagrama de cuerpo libre en vivo y se arma ΣF = ma → m·x″ + c·x′ + k·x = 0.">
 <meta property="og:url" content="https://elodiestrupiechonski.github.io/vibraciones-exploradores/edo3_interactivo.html">
 <meta property="og:locale" content="es_MX">
@@ -292,11 +292,24 @@
   }
 </style>
 <!-- movil:fin -->
+<!-- pestanas:inicio -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1F3864">
+<meta property="og:image" content="https://elodiestrupiechonski.github.io/vibraciones-exploradores/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exploradores interactivos de Vibraciones, ENES Juriquilla, UNAM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://elodiestrupiechonski.github.io/vibraciones-exploradores/og-image.png">
+<!-- pestanas:fin -->
 </head>
 <body>
 <header>
   <h1>Dinámica de la partícula</h1>
-  <p><span class="hk">Vibraciones · Pilar 3</span>Al arrastrar la masa se ve el DCL, se arma ΣF = ma → m·x″ + c·x′ + k·x = 0 y se observan ω<sub>n</sub>, la energía y la respuesta</p>
+  <p><span class="hk">Vibraciones · Fundamentos · Pilar 3</span>Al arrastrar la masa se ve el DCL, se arma ΣF = ma → m·x″ + c·x′ + k·x = 0 y se observan ω<sub>n</sub>, la energía y la respuesta</p>
 </header>
 
 <div class="wrap">
@@ -453,7 +466,7 @@
 <div class="wrap" style="padding-top:0">
   <div style="grid-column:1 / -1;margin-bottom:8px;background:#EEF3FA;border:1px solid #DCE6F1;border-radius:10px;padding:11px 13px;font-size:12.5px;color:#1A1A1A;line-height:1.5">
     <b style="color:#1F3864">Créditos y cómo citar.</b> Autoría: <b>Elodie Strupiechonski</b> (ENES Juriquilla, UNAM · ORCID <a href="https://orcid.org/0000-0001-8991-8499">0000-0001-8991-8499</a>) y <b>Andrés de Luna Bugallo</b> (CFATA, UNAM · ORCID <a href="https://orcid.org/0000-0002-7591-5235">0000-0002-7591-5235</a>). Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.<br>
-    <b>Cómo citar:</b> Strupiechonski, E., &amp; de Luna Bugallo, A. (2026). <i>Vibraciones: exploradores interactivos</i> (Versión 1.7) [Recurso educativo abierto]. UNAM, ENES Juriquilla. DOI: <span style="font-family:'Cambria Math',Georgia,serif"><a href="https://doi.org/10.5281/zenodo.23422993" style="color:inherit">10.5281/zenodo.23422993</a></span>.
+    <b>Cómo citar:</b> Strupiechonski, E., &amp; de Luna Bugallo, A. (2026). <i>Vibraciones: exploradores interactivos</i> (Versión 1.8) [Recurso educativo abierto]. UNAM, ENES Juriquilla. DOI: <span style="font-family:'Cambria Math',Georgia,serif"><a href="https://doi.org/10.5281/zenodo.23422993" style="color:inherit">10.5281/zenodo.23422993</a></span>.
   </div>
 </div>
 <footer>© 2026 Elodie Strupiechonski &amp; Andrés de Luna Bugallo · ENES Juriquilla / CFATA, UNAM · Licencia CC BY 4.0 · material de apoyo del curso de Vibraciones · funciona sin conexión.</footer>
@@ -1081,7 +1094,7 @@ drawDCL();
   .nv-pasos{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
   .nv-paso{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border:1px solid var(--line,#e2dcc9);border-radius:8px;
     font-size:11px;color:var(--muted,var(--grey,#5a5a5a));min-width:0}
-  .nv-paso b{font-size:12.5px;color:var(--ink,#1a1a1a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nv-paso b{font-size:12.5px;line-height:1.25;color:var(--ink,#1a1a1a);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
   .nv-paso.sig{text-align:right}
   .nv-paso:hover{background:var(--bg,#f4f1ea)}
   .nv-paso[aria-disabled="true"]{opacity:.3;pointer-events:none}

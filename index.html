@@ -102,7 +102,7 @@
 <!-- tipografia:fin -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Elodie Strupiechonski; Andrés de Luna Bugallo">
-<title>Exploradores de Vibraciones</title>
+<title>Vibraciones: exploradores interactivos (ENES Juriquilla, UNAM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
   :root{--bg:#f3f1ec;--card:#fff;--ink:#191b22;--muted:#5c6070;--faint:#8a8fa0;--line:#e3e0d6;
@@ -153,7 +153,7 @@
 <link rel="canonical" href="https://elodiestrupiechonski.github.io/vibraciones-exploradores/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Exploradores de Vibraciones (UNAM)">
-<meta property="og:title" content="Vibraciones: exploradores interactivos">
+<meta property="og:title" content="Vibraciones: exploradores interactivos (ENES Juriquilla, UNAM)">
 <meta property="og:description" content="Una colección de recursos abiertos para tocar la física del curso: se mueve un control y se observa cómo responde el sistema. Cada explorador acompaña un tema del programa y está pensado para proyectarse en clase y para repasar sin conexión.">
 <meta property="og:url" content="https://elodiestrupiechonski.github.io/vibraciones-exploradores/">
 <meta property="og:locale" content="es_MX">
@@ -211,14 +211,29 @@
   }
 </style>
 <!-- movil:fin -->
-<!-- cuaderno:css:inicio -->
+<!-- estructura:css:inicio -->
 <style>
-  a.card.cuad{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-  .cuad .cuad-t{flex:1 1 320px;min-width:0} .cuad h3{margin:0 0 6px;font-family:var(--f-tit);font-size:20px;color:var(--navy)}
-  .cuad p{margin:0 0 8px;font-size:14px;color:var(--muted)} .cuad .cuad-b{display:inline-block;font-weight:600;color:var(--blue);font-size:14px}
-  .cuad .cuad-m{flex:0 0 auto;font-family:var(--mono,"IBM Plex Mono",monospace);font-size:12px;color:var(--faint);line-height:1.6}
+  .nota a{color:var(--blue)} .nota a:hover{text-decoration:underline}
+  details.subtemas{margin-top:10px;font-size:13.5px;color:var(--muted)}
+  details.subtemas>summary{cursor:pointer;font-family:var(--mono,"IBM Plex Mono",monospace);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);list-style:none}
+  details.subtemas>summary::-webkit-details-marker{display:none} details.subtemas>summary::before{content:"▸ ";} details.subtemas[open]>summary::before{content:"▾ ";}
+  details.subtemas>ul.sub{margin-top:8px}
+  .sect + .ruta, section > .ruta{margin:14px 0 4px}
 </style>
-<!-- cuaderno:css:fin -->
+<!-- estructura:css:fin -->
+<!-- pestanas:inicio -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1F3864">
+<meta property="og:image" content="https://elodiestrupiechonski.github.io/vibraciones-exploradores/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exploradores interactivos de Vibraciones, ENES Juriquilla, UNAM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://elodiestrupiechonski.github.io/vibraciones-exploradores/og-image.png">
+<!-- pestanas:fin -->
 </head>
 <body>
 <div class="wrap">
@@ -226,37 +241,40 @@
     <p class="eyebrow">ENES Juriquilla, UNAM · Ingeniería Aeroespacial</p>
     <h1>Exploradores interactivos de Vibraciones</h1>
     <p class="lede">Una colección de recursos abiertos para explorar la física del curso: se mueve un control y se observa cómo responde el sistema. Cada explorador acompaña un tema del programa y está pensado para proyectarse en clase y para repasar sin conexión.</p>
-    <div class="ruta"><span class="lab">Ruta sugerida para los pilares de fundamentos</span>
+  </header>
+
+  
+  
+  
+  
+  
+  <!-- cuaderno:inicio -->
+  <section><div class="sect"><div class="sk">PARA LEER Y PRACTICAR</div><h2>Cuaderno de bolsillo</h2><p>Resumen del curso en 48 páginas (media carta): ideas esenciales de las ocho unidades, problemas resueltos con esquemas, problemas para practicar con las respuestas aparte, formulario y glosario con referencias cruzadas.</p></div>
+<div class="grid">
+<a class="card" href="Vibraciones_cuaderno_de_bolsillo.pdf" target="_blank" rel="noopener">
+      <div class="swatch" style="background:linear-gradient(90deg,#1F3864,#C1571B)"></div>
+      <div class="u">PDF · versión digital</div>
+      <div class="ct">Cuaderno con enlaces</div>
+      <div class="cd">Términos, páginas y glosario con hipervínculos, y códigos QR que regresan a este portal. Tamaño media carta (140 × 216 mm).</div>
+      <div class="chip">Abrir PDF →</div>
+    </a>
+</div></section>
+<!-- cuaderno:fin -->
+
+  <section><div class="sect"><div class="sk">Fundamentos<small>conocimiento previo</small></div><h2>Pilares de fundamentos</h2><p>Conocimiento previo que el curso da por sabido: armar la ecuación de un sistema (dinámica), resolverla (EDO) e interpretar sus raíces (números complejos).</p></div>
+<div class="ruta"><span class="lab">Ruta sugerida para los pilares de fundamentos</span>
 <a href="edo3_interactivo.html"><b>Pilar 3</b> · Dinámica de la partícula <span style="color:var(--faint);font-weight:400">(armar ΣF = ma)</span></a>
 <span class="arw">→</span>
 <a href="edo_interactivo.html"><b>Pilar 2</b> · EDO lineal de 2.º orden <span style="color:var(--faint);font-weight:400">(resolver)</span></a>
 <span class="arw">→</span>
 <a href="complejos_interactivo.html"><b>Pilar 1</b> · Números complejos <span style="color:var(--faint);font-weight:400">(interpretar)</span></a>
 </div>
-  </header>
-
-  
-  
-  <!-- cuaderno:inicio -->
-  <section><div class="sect"><div class="sk">Para llevar<small>PDF para leer</small></div><h2>Cuaderno de bolsillo</h2><p>Resumen de las ocho unidades con fórmulas, figuras, problemas resueltos y por resolver (con las respuestas aparte), formulario y glosario con referencias cruzadas.</p></div>
-<div class="grid" style="grid-template-columns:1fr">
-<a class="card cuad" href="Vibraciones_cuaderno_de_bolsillo.pdf" target="_blank" rel="noopener">
-<div class="cuad-t"><h3>Vibraciones: cuaderno de bolsillo para practicar leyendo</h3>
-<p>48 páginas en formato media carta. En la versión PDF, los términos y las páginas son enlaces: llevan al glosario, al formulario y al mapa del curso, y el código QR de la página 3 regresa a este portal.</p>
-<span class="cuad-b">Abrir el PDF →</span></div>
-<div class="cuad-m">PDF · 48 páginas<br>139.7 × 215.9 mm<br>CC BY 4.0</div>
-</a></div></section>
-<!-- cuaderno:fin -->
-
-  <section><div class="sect"><div class="sk">Fundamentos<small>conocimiento previo</small></div><h2>Pilares de fundamentos</h2><p>Conocimiento previo que el curso da por sabido: armar la ecuación de un sistema (dinámica), resolverla (EDO) e interpretar sus raíces (números complejos).</p></div>
 <div class="grid">
 <div class="cw"><a class="card" href="edo3_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#2E7D46,#2E5496)"></div>
       <div class="u">Pilar 3 · fundamentos · armar</div>
       <div class="ct">Dinámica de la partícula</div>
-      <div class="ce">ARMAR · del DCL a la ecuación de movimiento</div>
       <div class="cd">Al arrastrar la masa se ve el diagrama de cuerpo libre en vivo y se arma ΣF = ma → m·x″ + c·x′ + k·x = 0.</div>
-      <div class="cp">Frecuencia natural ωn = √(k/m) · Energía T ↔ V, resorte equivalente · Péndulo y acelerómetro (masa sísmica)</div>
       <div class="chip">Abrir explorador →</div>
     </a>
     <div class="hoja"><a href="Hoja_alumno_Pilar3_Dinamica.docx">Hoja del alumno (Word) ↓</a></div></div>
@@ -264,9 +282,7 @@
       <div class="swatch" style="background:linear-gradient(90deg,#2E5496,#C55A11)"></div>
       <div class="u">Pilar 2 · fundamentos · resolver</div>
       <div class="ct">EDO lineal de 2.º orden</div>
-      <div class="ce">RESOLVER · el discriminante decide el régimen</div>
       <div class="cd">Al mover los coeficientes o arrastrar las raíces en el plano s se observan Δ = b²−4ac y los cuatro regímenes.</div>
-      <div class="cp">Subamortiguado, crítico, sobreamortiguado · Inestable = flameo (frontera Re = 0) · Respuesta x(t) con condiciones iniciales</div>
       <div class="chip">Abrir explorador →</div>
     </a>
     <div class="hoja"><a href="Hoja_alumno_Pilar2_EDO.docx">Hoja del alumno (Word) ↓</a></div></div>
@@ -274,41 +290,35 @@
       <div class="swatch" style="background:linear-gradient(90deg,#C55A11,#4472C4)"></div>
       <div class="u">Pilar 1 · fundamentos · interpretar</div>
       <div class="ct">Números complejos</div>
-      <div class="ce">INTERPRETAR · el idioma de la vibración</div>
       <div class="cd">Al arrastrar z en el plano de Argand se leen |z| como amplitud, θ como desfase y sus raíces como régimen.</div>
-      <div class="cp">Formas binómica, polar y de Euler · Raíces cuadradas y ecuación auxiliar · Fasor: excitación vs. respuesta (desfase θ)</div>
       <div class="chip">Abrir explorador →</div>
     </a>
     <div class="hoja"><a href="Hoja_alumno_Pilar1_Complejos.docx">Hoja del alumno (Word) ↓</a></div></div>
 </div></section>
 <section><div class="sect"><div class="sk">Unidad 1<small>4 h del programa</small></div><h2>Conceptos básicos</h2>
 <p>Comprender los principales conceptos relacionados con sistemas vibratorios para interpretar, analizar y diseñar partes de sistemas aeroespaciales.</p>
-<ul class="sub"><li>1.1 Ruido y vibraciones, conceptos básicos</li><li>1.2 Frecuencias naturales, amortiguamiento, sistemas rotatorios, vibración libre y forzada</li></ul>
+<details class="subtemas"><summary>Subtemas del programa</summary><ul class="sub"><li>1.1 Ruido y vibraciones, conceptos básicos</li><li>1.2 Frecuencias naturales, amortiguamiento, sistemas rotatorios, vibración libre y forzada</li></ul></details>
 </div>
 <div class="nota"><b>Dónde se trabaja.</b> Esta unidad se apoya en los pilares de fundamentos (vibración libre, frecuencia natural, amortiguamiento) y, para los sistemas rotatorios del tema 1.2, en el explorador de transmisibilidad y desbalance. Exploradores: <a href="edo3_interactivo.html">Dinámica de la partícula</a>, <a href="edo_interactivo.html">EDO lineal de 2.º orden</a>, <a href="transmisibilidad_interactivo.html">Transmisibilidad y aislamiento</a>.</div>
 <div class="nota"><b>Sin explorador todavía:</b> 1.1 (conceptos generales de ruido y vibraciones).</div>
 </section>
 <section><div class="sect"><div class="sk">Unidad 2<small>4 h del programa</small></div><h2>Sistemas masa-resorte-amortiguador</h2>
 <p>Comprender la relación entre las variables de un sistema para producir diferentes respuestas a excitaciones armónicas.</p>
-<ul class="sub"><li>2.1 Equivalencias para modelado entre sistemas electrónicos, mecánicos, hidráulicos y eléctricos</li><li>2.2 Análisis del sistema resorte-masa-amortiguador</li><li>2.3 Sistemas críticamente amortiguados, sobreamortiguados y subamortiguados</li><li>2.4 Analogías con sistemas espaciales</li><li>2.5 Acoplamiento entre sistemas</li></ul>
+<details class="subtemas"><summary>Subtemas del programa</summary><ul class="sub"><li>2.1 Equivalencias para modelado entre sistemas electrónicos, mecánicos, hidráulicos y eléctricos</li><li>2.2 Análisis del sistema resorte-masa-amortiguador</li><li>2.3 Sistemas críticamente amortiguados, sobreamortiguados y subamortiguados</li><li>2.4 Analogías con sistemas espaciales</li><li>2.5 Acoplamiento entre sistemas</li></ul></details>
 </div>
 <div class="grid">
 <div class="cw"><a class="card" href="analogias_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#2E5496,#C55A11)"></div>
       <div class="u">Unidad 2 · temas 2.1 y 2.4 · Pilar 14</div>
       <div class="ct">Analogías entre sistemas</div>
-      <div class="ce">MODELAR · una misma ecuación en cuatro dominios</div>
       <div class="cd">Al fijar masa, amortiguador y resorte se obtienen el circuito RLC análogo, el sistema de torsión y el hidráulico, con la misma frecuencia natural y el mismo amortiguamiento.</div>
-      <div class="cp">Analogías fuerza-tensión y fuerza-corriente · Escala de impedancia: ω_n y ζ no cambian · Chapoteo, paneles y control de actitud</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 <div class="cw"><a class="card" href="coulomb_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#B23A3A,#C55A11)"></div>
       <div class="u">Unidad 2 · tema 2.3 (fricción seca) · Pilar 4</div>
       <div class="ct">Fricción de Coulomb</div>
-      <div class="ce">FRICCIÓN SECA · decaimiento lineal y banda de reposo</div>
       <div class="cd">Al soltar el bloque se observa cómo la fricción seca Ff = μN hace que la amplitud caiga en línea recta (no exponencial) hasta detenerse dentro de una banda.</div>
-      <div class="cp">Banda de reposo = Ff/k · Caída de amplitud 4Ff/k por ciclo · Conteo de ciclos hasta detenerse</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 </div>
@@ -316,25 +326,21 @@
 </section>
 <section><div class="sect"><div class="sk">Unidad 3<small>6 h del programa</small></div><h2>Frecuencias naturales, resonancia</h2>
 <p>Comprender las relaciones entre las variables de sistemas simples y acoplados que los llevan a resonancia, y sus consecuencias para el diseño aeroespacial.</p>
-<ul class="sub"><li>3.1 Frecuencias naturales</li><li>3.2 Análisis modal</li></ul>
+<details class="subtemas"><summary>Subtemas del programa</summary><ul class="sub"><li>3.1 Frecuencias naturales</li><li>3.2 Análisis modal</li></ul></details>
 </div>
 <div class="grid">
 <div class="cw"><a class="card" href="forzada_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#6B3FA0,#4472C4)"></div>
       <div class="u">Unidad 3 · tema 3.1 · Pilar 5</div>
       <div class="ct">Respuesta forzada y resonancia</div>
-      <div class="ce">RESONANCIA · factor de amplificación M y fase φ</div>
       <div class="cd">Al barrer la frecuencia r = ω/ωn se observan el factor de amplificación M, la fase φ y el pico de resonancia.</div>
-      <div class="cp">M = 1/√[(1−r²)²+(2ζr)²] · Fase φ y resonancia (r ≈ 1) · Aislamiento: aísla si r &gt; √2</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 <div class="cw"><a class="card" href="mediapotencia_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#2E7D46,#6B3FA0)"></div>
       <div class="u">Unidad 3 · temas 3.1–3.2 · Pilar 6</div>
       <div class="ct">Media potencia y factor Q</div>
-      <div class="ce">ENSAYO MODAL · medir ζ desde la curva</div>
       <div class="cd">Al variar el amortiguamiento se observa cómo el pico sube y se angosta. Los puntos donde la amplitud cae a Mmáx/√2 dan el ancho de banda Δf.</div>
-      <div class="cp">Q = 1/(2ζ) = fn/Δf · ζ medido = Δf/(2fn) · Origen de la asimetría de la curva</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 </div>
@@ -342,25 +348,21 @@
 </section>
 <section><div class="sect"><div class="sk">Unidad 4<small>6 h del programa</small></div><h2>Normatividad en sistemas aeroespaciales</h2>
 <p>Aplicar la normatividad para realizar pruebas en sistemas aeroespaciales y desarrollar modelos que correlacionen las características de los elementos sujetos a diseño, análisis o modificación.</p>
-<ul class="sub"><li>4.1 Normatividad para la prueba de sistemas espaciales</li><li>4.2 Pruebas y su registro</li><li>4.3 Normatividad para sistemas electrónicos en operación, lanzamiento y despliegue</li><li>4.4 Elementos de falla más comunes en sistemas mecánicos, electrónicos y cargas útiles</li></ul>
+<details class="subtemas"><summary>Subtemas del programa</summary><ul class="sub"><li>4.1 Normatividad para la prueba de sistemas espaciales</li><li>4.2 Pruebas y su registro</li><li>4.3 Normatividad para sistemas electrónicos en operación, lanzamiento y despliegue</li><li>4.4 Elementos de falla más comunes en sistemas mecánicos, electrónicos y cargas útiles</li></ul></details>
 </div>
 <div class="grid">
 <div class="cw"><a class="card" href="espectro_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#1F3864,#C55A11)"></div>
       <div class="u">Unidad 4 · temas 4.1–4.2 · Pilar 7</div>
       <div class="ct">Del espectro a la carga de diseño</div>
-      <div class="ce">VIBRACIÓN ALEATORIA · PSD, Grms y ecuación de Miles</div>
       <div class="cd">Tres paneles encadenados: lo que impone la norma W(f), lo que aporta la resonancia del equipo |H(f)|² y la respuesta que resulta.</div>
-      <div class="cp">Grms = √(∫W df) y carga de diseño 3σ · Miles: √[(π/2)·fn·Q·W(fn)] · Escalas en dB (−3, +3, +6) y por qué log</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 <div class="cw"><a class="card" href="normas.html">
       <div class="swatch" style="background:linear-gradient(90deg,#6B3FA0,#8a8fa0)"></div>
       <div class="u">Unidad 4 · temas 4.1 y 4.3 · apoyo · Normas: dónde consultarlas</div>
       <div class="ct">Dónde consultar las normas</div>
-      <div class="ce">ACCESO · qué se baja gratis y qué se compra</div>
       <div class="cd">Las normas citadas en la Unidad 4, con el enlace oficial de cada una y el aviso de si la descarga es libre o hay que comprarla.</div>
-      <div class="cp">MIL-STD-810H, GEVS y ECSS: descarga gratuita · DO-160 e ISO: de pago, con vista previa · Enlaces que se actualizan desde un solo archivo</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 </div>
@@ -368,190 +370,152 @@
 </section>
 <section><div class="sect"><div class="sk">Unidad 5<small>6 h del programa</small></div><h2>Esfuerzos normales y cortantes directos</h2>
 <p>Comprender las relaciones geométricas de los cuerpos sujetos a cargas directas que crean esfuerzos normales y cortantes, para aplicarlas al análisis, diseño y modelado de elementos aeroespaciales.</p>
-<ul class="sub"><li>5.1 Esfuerzos normales directos</li><li>5.2 Esfuerzos cortantes directos</li><li>5.3 Círculo de Mohr y su interpretación para la falla</li><li>5.4 Mecanismos de falla, estática y dinámica</li></ul>
+<details class="subtemas"><summary>Subtemas del programa</summary><ul class="sub"><li>5.1 Esfuerzos normales directos</li><li>5.2 Esfuerzos cortantes directos</li><li>5.3 Círculo de Mohr y su interpretación para la falla</li><li>5.4 Mecanismos de falla, estática y dinámica</li></ul></details>
 </div>
 <div class="grid">
 <div class="cw"><a class="card" href="esfuerzos_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#2E5496,#B23A3A)"></div>
       <div class="u">Unidad 5 · temas 5.1 y 5.2 · Pilar 17</div>
       <div class="ct">Esfuerzos directos en una unión con pernos</div>
-      <div class="ce">DIMENSIONAR · cuatro maneras de fallar, cuatro áreas</div>
       <div class="cd">En una unión a traslape con pernos se calculan el cortante del perno, el aplastamiento, la tensión en la sección neta y el desgarre, y se identifica el modo que gobierna.</div>
-      <div class="cp">σ = P/A y τ = V/A: cada modo tiene su área · Cortante simple y cortante doble · Factor de seguridad y carga que inicia la fluencia</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 <div class="cw"><a class="card" href="mohr_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#2E7D46,#C55A11)"></div>
       <div class="u">Unidad 5 · tema 5.3 · Pilar 8</div>
       <div class="ct">Círculo de Mohr</div>
-      <div class="ce">ESFUERZOS · transformación, von Mises y Tresca</div>
       <div class="cd">El elemento diferencial y el círculo de Mohr, lado a lado y sincronizados: al girar el corte un ángulo θ, el punto recorre el círculo a 2θ. Incluye la roseta de galgas y los tres círculos.</div>
-      <div class="cp">σ1, σ2, θp y τmáx en vivo · Roseta de galgas 0/45/90 → estado de esfuerzo · Tres círculos, von Mises y Tresca</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 <div class="cw"><a class="card" href="fatiga_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#B23A3A,#6B3FA0)"></div>
       <div class="u">Unidad 5 · tema 5.4 · Pilar 9</div>
       <div class="ct">Fatiga: S–N, Haigh y Miner</div>
-      <div class="ce">FALLA DINÁMICA · la carga que oscila consume vida</div>
       <div class="cd">Curva S–N en log–log y diagrama de Haigh con el estado de la pieza; Goodman, Soderberg y Gerber; daño acumulado de un ensayo de vibración aleatoria con las tres bandas de Steinberg.</div>
-      <div class="cp">Acero con límite, aluminio sin él · Esfuerzo medio y concentrador Kf · Miner: cuánta vida consume el ensayo</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 </div>
 </section>
 <section><div class="sect"><div class="sk">Unidad 6<small>6 h del programa</small></div><h2>Ruido y amortiguamiento</h2>
 <p>Modelar, analizar y desarrollar sistemas aeroespaciales que pueden producir emisiones de ruido, en ambientes de trabajo apropiados según normatividad.</p>
-<ul class="sub"><li>6.1 Ruido y su transmisión</li><li>6.2 Frecuencias principales y secundarias</li><li>6.3 Transmisión y amortiguamiento</li><li>6.4 Sistemas anecoicos y electrónicos para medición y modelado de ruido</li></ul>
+<details class="subtemas"><summary>Subtemas del programa</summary><ul class="sub"><li>6.1 Ruido y su transmisión</li><li>6.2 Frecuencias principales y secundarias</li><li>6.3 Transmisión y amortiguamiento</li><li>6.4 Sistemas anecoicos y electrónicos para medición y modelado de ruido</li></ul></details>
 </div>
 <div class="grid">
 <div class="cw"><a class="card" href="sonido_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#4472C4,#2E7D46)"></div>
       <div class="u">Unidad 6 · temas 6.1, 6.2 y 6.4 · Pilar 10</div>
       <div class="ct">Niveles sonoros y exposición al ruido</div>
-      <div class="ce">ACÚSTICA · los niveles no se suman, se suman las energías</div>
       <div class="cd">Espectro en bandas de octava editable, nivel total y ponderado A, ley de distancia, varias fuentes y tiempo permitido según la NOM-011-STPS-2001. Con micrófono relativo opcional.</div>
-      <div class="cp">Suma energética y ponderación A · −6 dB por duplicar la distancia · T = 8·2<sup>(90 − L<sub>A</sub>)/3</sup> h</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 <div class="cw"><a class="card" href="transmisibilidad_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#2E7D46,#2E5496)"></div>
       <div class="u">Unidad 6 · tema 6.3 · Pilar 13</div>
       <div class="ct">Transmisibilidad y aislamiento</div>
-      <div class="ce">AISLAR · cuánto pasa del piso al equipo</div>
       <div class="cd">Al variar masa, rigidez, amortiguamiento y frecuencia se lee cuánto movimiento o cuánta fuerza se transmite, y desde qué frecuencia el soporte aísla.</div>
-      <div class="cp">T_r = 1 en r = √2 para todo ζ · Deflexión estática: δ_st = g/ω_n^2 · Desbalance rotatorio: F_0 = m_0 e ω^2</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 <div class="cw"><a class="card" href="perdida_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#6B3FA0,#2E7D46)"></div>
       <div class="u">Unidad 6 · tema 6.3 (vía aérea) · Pilar 18</div>
       <div class="ct">Pérdida por transmisión de un panel</div>
-      <div class="ce">AISLAR · cuánto sonido atraviesa un panel</div>
       <div class="cd">Al variar material, espesor y amortiguamiento de un panel se obtiene su pérdida por transmisión en cada frecuencia: ley de masa, caída por coincidencia y zona controlada por el amortiguamiento.</div>
-      <div class="cp">Ley de masa: +6 dB por duplicar m″ o f · Frecuencia crítica: f_c h es constante del material · Sobre f_c solo ayuda el amortiguamiento</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 <div class="cw"><a class="card" href="anecoica_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#C55A11,#4472C4)"></div>
       <div class="u">Unidad 6 · tema 6.4 · Pilar 19</div>
       <div class="ct">Campo libre y cámara anecoica</div>
-      <div class="ce">MEDIR · dónde termina el campo libre</div>
       <div class="cd">Nivel sonoro en función de la distancia en un recinto: campo directo, campo reverberante, radio crítico y frecuencia de corte de las cuñas de una cámara anecoica.</div>
-      <div class="cp">L_p = L_W + 10 log(Q/4πr² + 4/R) · Radio crítico: r_c = √(QR/16π) · Cuñas: profundidad de un cuarto de onda</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 </div>
 </section>
 <section><div class="sect"><div class="sk">Unidad 7<small>10 h del programa</small></div><h2>Pruebas</h2>
 <p>Realizar el protocolo de pruebas para medir los modos de vibración y entender el comportamiento del sistema bajo diseño, análisis o modificación.</p>
-<ul class="sub"><li>7.1 Hardware de medición</li><li>7.2 Análisis de señales aleatorias</li><li>7.3 Extracción de datos modales</li><li>7.4 Prueba de vibración para resistencia y diagnóstico</li></ul>
+<details class="subtemas"><summary>Subtemas del programa</summary><ul class="sub"><li>7.1 Hardware de medición</li><li>7.2 Análisis de señales aleatorias</li><li>7.3 Extracción de datos modales</li><li>7.4 Prueba de vibración para resistencia y diagnóstico</li></ul></details>
 </div>
 <div class="grid">
 <div class="cw"><a class="card" href="tutorial_phyphox.html">
       <div class="swatch" style="background:linear-gradient(90deg,#C55A11,#2E7D46)"></div>
       <div class="u">Unidad 7 · tema 7.1 · Tutorial</div>
       <div class="ct">Tutorial: medir con Phyphox y analizar en Python</div>
-      <div class="ce">MEDIR · del teléfono a f_n y ζ en siete pasos</div>
       <div class="cd">Ligas para instalar Phyphox y descargar el cuaderno de Jupyter, instrucciones para Colab y Visual Studio Code, y un analizador que reproduce el tratamiento del decaimiento.</div>
-      <div class="cp">Descarga de Phyphox, cuaderno y datos de ejemplo · Colab o Visual Studio Code, paso a paso · Envolvente de Hilbert y decremento logarítmico</div>
       <div class="chip">Abrir el tutorial →</div>
     </a></div>
 <div class="cw"><a class="card" href="senales_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#2E5496,#2E7D46)"></div>
       <div class="u">Unidad 7 · temas 7.1–7.2 · Pilar 11</div>
       <div class="ct">Laboratorio de señales</div>
-      <div class="ce">MEDIR · muestreo, ventanas y promedio de Welch</div>
       <div class="cd">Una señal sintética o un CSV de Phyphox se muestrea, se corta en segmentos y se promedia: aliasing, fuga, resolución y error aleatorio a la vista.</div>
-      <div class="cp">Aliasing: f_a = |f − k·f_s| · Δf = 1/T_seg y ε_r ≈ 1/√n_d · G_rms como área de la PSD (Parseval)</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 <div class="cw"><a class="card" href="modal_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#6B3FA0,#2E5496)"></div>
       <div class="u">Unidad 7 · tema 7.3 · Pilar 15</div>
       <div class="ct">Extracción de parámetros modales</div>
-      <div class="ce">IDENTIFICAR · f_n y ζ desde la FRF</div>
       <div class="cd">Sobre una función de respuesta en frecuencia con dos modos y ruido se comparan tres métodos: media potencia, círculo de Nyquist y recta de la FRF inversa.</div>
-      <div class="cp">Media potencia: ζ = (f_b − f_a)/(2 f_n) · Círculo de Nyquist por mínimos cuadrados · Resolución necesaria: T ≥ 2/(ζ f_n)</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 <div class="cw"><a class="card" href="choque_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#B23A3A,#2E5496)"></div>
       <div class="u">Unidad 7 · tema 7.4 · Pilar 16</div>
       <div class="ct">Ensayo de choque y espectro de respuesta</div>
-      <div class="ce">ENSAYAR · qué recibe cada componente en un choque</div>
       <div class="cd">Un pulso de semiseno, diente de sierra o rectangular sacude la base; el espectro de respuesta al choque muestra la aceleración máxima de cada componente según su frecuencia natural.</div>
-      <div class="cp">SRS: máximo de |a(t)| para cada f_n, con Q = 10 · Blando: 2π f_n Δv; rígido: A · Senoidal, aleatorio y choque; diagnóstico por corrimiento de f_n</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 </div>
 </section>
 <section><div class="sect"><div class="sk">Unidad 8<small>6 h del programa</small></div><h2>Sistemas acoplados</h2>
 <p>Modelar y analizar, mediante sistemas masa-resorte-amortiguador, sistemas acoplados presentes en los sistemas aeroespaciales.</p>
-<ul class="sub"><li>8.1 Factores de riesgo por acoplamiento de frecuencias</li><li>8.2 Frecuencias principales y secundarias de interés</li><li>8.3 Modelado y análisis</li></ul>
+<details class="subtemas"><summary>Subtemas del programa</summary><ul class="sub"><li>8.1 Factores de riesgo por acoplamiento de frecuencias</li><li>8.2 Frecuencias principales y secundarias de interés</li><li>8.3 Modelado y análisis</li></ul></details>
 </div>
 <div class="grid">
 <div class="cw"><a class="card" href="dosgdl_interactivo.html">
       <div class="swatch" style="background:linear-gradient(90deg,#1F3864,#6B3FA0)"></div>
       <div class="u">Unidad 8 · temas 8.1–8.3 · Pilar 12</div>
       <div class="ct">Dos grados de libertad y absorbedor</div>
-      <div class="ce">ACOPLAR · modos, antirresonancia y riesgo por acoplamiento</div>
       <div class="cd">Al montar un segundo sistema sobre la estructura, la resonancia se divide en dos modos; un absorbedor sintonizado anula la respuesta en su frecuencia.</div>
-      <div class="cp">Valores propios: ω_1, ω_2 y formas modales · Absorbedor dinámico y óptimo de Den Hartog · Separación de frecuencias equipo–estructura</div>
       <div class="chip">Abrir explorador →</div>
     </a></div>
 </div>
 </section>
 <!-- repaso:inicio -->
-<section><div class="sect"><div class="sk">Proyectos<small>apoyo a los equipos</small></div><h2>Apoyo a los proyectos finales</h2><p>Herramientas para planear la medición, caracterizar el montaje y analizar los datos de cada equipo.</p></div>
+<section><div class="sect"><div class="sk">TRANSVERSALES</div><h2>Proyectos y repaso</h2><p>Herramientas para planear, caracterizar y analizar las mediciones de los proyectos finales, y problemas con datos nuevos para repasar las unidades 1 a 8.</p></div>
 <div class="grid">
 <div class="cw"><a class="card" href="proy_sensores.html">
       <div class="swatch" style="background:linear-gradient(90deg,#4472C4,#2E7D46)"></div>
       <div class="u">Proyectos · apoyo</div>
       <div class="ct">¿Mi teléfono puede medirlo?</div>
-      <div class="ce">ELEGIR · acelerómetro, micrófono, magnetómetro o cámara</div>
       <div class="cd">Con la frecuencia, la amplitud y el amortiguamiento esperados se revisa qué sensor del teléfono sirve: muestreo y alias, señal frente a ruido, carga de masa y resolución.</div>
-      <div class="cp">Nyquist y alias de cada sensor · Señal frente a ruido del acelerómetro · Carga de masa del teléfono</div>
       <div class="chip">Abrir la herramienta →</div>
     </a></div>
 <div class="cw"><a class="card" href="proy_rigidez.html">
       <div class="swatch" style="background:linear-gradient(90deg,#2E7D46,#C55A11)"></div>
       <div class="u">Proyectos · apoyo</div>
       <div class="ct">Caracterizar la rigidez de un resorte o una placa</div>
-      <div class="ce">MEDIR · tres caminos para obtener k</div>
       <div class="cd">Rigidez k por cargas y deflexión, por frecuencia con masa añadida y por la fórmula de la viga en voladizo, con ajuste por mínimos cuadrados e incertidumbre.</div>
-      <div class="cp">Estática: k = 1/pendiente de δ contra F · Masa añadida: recta de 1/f² contra ΔM · Voladizo: k = 3EI/L³</div>
       <div class="chip">Abrir la herramienta →</div>
     </a></div>
 <div class="cw"><a class="card" href="proy_bobina.html">
       <div class="swatch" style="background:linear-gradient(90deg,#6B3FA0,#C55A11)"></div>
       <div class="u">Proyectos · apoyo</div>
       <div class="ct">Bobina e imán: fuerza y tensión inducida</div>
-      <div class="ce">DISEÑAR · del calibre y las vueltas a la fuerza</div>
       <div class="cd">A partir de la geometría de la bobina y del imán se calculan la resistencia, la corriente, la fuerza sobre el imán (actuador) y la tensión inducida (sensor).</div>
-      <div class="cp">Resistencia y corriente según el calibre AWG · F = K I y e = K v con la misma K · Potencia disipada y calentamiento</div>
       <div class="chip">Abrir la herramienta →</div>
     </a></div>
 <div class="cw"><a class="card" href="proy_datos.html">
       <div class="swatch" style="background:linear-gradient(90deg,#B23A3A,#1F3864)"></div>
       <div class="u">Proyectos · apoyo</div>
       <div class="ct">Del dato al resultado: análisis por proyecto</div>
-      <div class="ce">ANALIZAR · pegar las mediciones y obtener el resultado</div>
       <div class="cd">Cada equipo pega sus mediciones: transmisibilidad con ajuste de f_n y ζ (A), curva de vida de Basquin y Miner (B) y decremento logarítmico por configuración (C).</div>
-      <div class="cp">A: ajuste de f_n y ζ sobre T_r · B: Basquin y Miner · C: decremento por regresión</div>
       <div class="chip">Abrir la herramienta →</div>
     </a></div>
-</div>
-</section>
-<section><div class="sect"><div class="sk">Repaso<small>unidades 1 a 8</small></div><h2>Preparación para el examen final</h2><p>Problemas de todas las unidades con datos nuevos cada vez y comprobación inmediata.</p></div>
-<div class="grid">
 <div class="cw"><a class="card" href="autoevaluacion.html">
       <div class="swatch" style="background:linear-gradient(90deg,#1F3864,#C55A11)"></div>
       <div class="u">Repaso · unidades 1 a 8</div>
       <div class="ct">Autoevaluación para el examen final</div>
-      <div class="ce">PRACTICAR · un problema de cada unidad, con datos nuevos cada vez</div>
       <div class="cd">Problemas de las unidades 1 a 8 con datos aleatorios, comprobación inmediata con 2 % de tolerancia y solución paso a paso con los números del problema.</div>
-      <div class="cp">Trece problemas, de la señal armónica a los dos grados de libertad · Comprobación con 2 % (0.2 dB en niveles) · Solución completa al terminar</div>
       <div class="chip">Abrir la autoevaluación →</div>
     </a></div>
 </div>
@@ -562,7 +526,7 @@
 
   <div class="credits">
     <p><b>Créditos y cómo citar.</b> Autoría: Elodie Strupiechonski (ENES Juriquilla, UNAM · ORCID <a href="https://orcid.org/0000-0001-8991-8499" target="_blank" rel="noopener">0000-0001-8991-8499</a>) y Andrés de Luna Bugallo (CFATA, UNAM · ORCID <a href="https://orcid.org/0000-0002-7591-5235" target="_blank" rel="noopener">0000-0002-7591-5235</a>). Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. Texto rector del curso: Bottega, W. J., <i>Engineering Vibrations</i>, CRC Press, 2014.</p>
-    <p><b>Cómo citar:</b> Strupiechonski, E., &amp; de Luna Bugallo, A. (2026). <i>Vibraciones: exploradores interactivos</i> (Versión 1.7) [Recurso educativo abierto]. UNAM, ENES Juriquilla. DOI: <a href="https://doi.org/10.5281/zenodo.23422993" target="_blank" rel="noopener">10.5281/zenodo.23422993</a></p>
+    <p><b>Cómo citar:</b> Strupiechonski, E., &amp; de Luna Bugallo, A. (2026). <i>Vibraciones: exploradores interactivos</i> (Versión 1.8) [Recurso educativo abierto]. UNAM, ENES Juriquilla. DOI: <a href="https://doi.org/10.5281/zenodo.23422993" target="_blank" rel="noopener">10.5281/zenodo.23422993</a></p>
   </div>
 </div>
 <!-- contador:inicio -->
@@ -614,7 +578,7 @@
   .nv-pasos{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
   .nv-paso{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border:1px solid var(--line,#e2dcc9);border-radius:8px;
     font-size:11px;color:var(--muted,var(--grey,#5a5a5a));min-width:0}
-  .nv-paso b{font-size:12.5px;color:var(--ink,#1a1a1a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nv-paso b{font-size:12.5px;line-height:1.25;color:var(--ink,#1a1a1a);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
   .nv-paso.sig{text-align:right}
   .nv-paso:hover{background:var(--bg,#f4f1ea)}
   .nv-paso[aria-disabled="true"]{opacity:.3;pointer-events:none}

@@ -12,7 +12,7 @@ Electromagnética. Idempotente. Uso: python3 integra2.py CARPETA
 """
 import json, os, re, sys, html
 D = sys.argv[1]; esc = lambda s: html.escape(s, quote=True)
-VERSION, FECHA = "1.7", "2026-12-02"
+VERSION, FECHA = "1.8", "2026-12-03"
 BASE = "https://elodiestrupiechonski.github.io/vibraciones-exploradores/"
 DOI = "10.5281/zenodo.23422993"
 tp = os.path.join(D, "temario.json"); T = json.load(open(tp, encoding="utf-8")); P = T["paginas"]
@@ -156,7 +156,7 @@ NAV = f"""{INI}
   .nv-pasos{{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}}
   .nv-paso{{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border:1px solid var(--line,#e2dcc9);border-radius:8px;
     font-size:11px;color:var(--muted,var(--grey,#5a5a5a));min-width:0}}
-  .nv-paso b{{font-size:12.5px;color:var(--ink,#1a1a1a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+  .nv-paso b{{font-size:12.5px;line-height:1.25;color:var(--ink,#1a1a1a);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}}
   .nv-paso.sig{{text-align:right}}
   .nv-paso:hover{{background:var(--bg,#f4f1ea)}}
   .nv-paso[aria-disabled="true"]{{opacity:.3;pointer-events:none}}
@@ -306,7 +306,7 @@ for f in htmls:
     assert s.count("</body>") == 1 and s.count("</head>") == 1, f
     s = s.replace("</head>", seo(f) + MOVIL + "</head>", 1)
     s = s.replace("</body>", NAV + "</body>", 1)
-    s = re.sub(r"\(Versión 1\.[0-2]\)", "(Versión %s)" % VERSION, s)
+    s = re.sub(r"\(Versión 1\.[0-9]+\)", "(Versión %s)" % VERSION, s)
     open(p, "w", encoding="utf-8").write(s)
 
 # ------------------------------------------------------------------------------------------------ 4. índice
@@ -318,14 +318,12 @@ def card(f, n):
       <div class="swatch" style="background:linear-gradient(90deg,{sw[0]},{sw[1]})"></div>
       <div class="u">{esc("Unidad %d · %s · %s" % (n, p["tema"], c))}</div>
       <div class="ct">{esc(p["titulo"])}</div>
-      <div class="ce">{esc(p["enfoque"])}</div>
       <div class="cd">{esc(p["descripcion"])}</div>
-      <div class="cp">{esc(pts)}</div>
       <div class="chip">Abrir {"el tutorial" if c == "Tutorial" else "explorador"} →</div>
     </a></div>'''
 for u in T["unidades"]:
     n = u["n"]; fs = u.get("paginas", []) + u.get("apoyo", [])
-    pat = re.compile(r'(<div class="sk">Unidad %d<small>.*?</ul>\s*</div>\n)(.*?)(</section>)' % n, re.S)
+    pat = re.compile(r'(<div class="sk">Unidad %d<small>.*?</ul>(?:</details>)?\s*</div>\n)(.*?)(</section>)' % n, re.S)
     assert pat.search(s), "sección de la unidad %d" % n
     if fs: cuerpo = '<div class="grid">\n' + "\n".join(viejas[f] if f in viejas and f not in NUEVAS else card(f, n) for f in fs) + "\n</div>\n"
     else: cuerpo = ""
@@ -344,20 +342,13 @@ def _card_extra(f, eti, chip):
       <div class="swatch" style="background:linear-gradient(90deg,{sw[0]},{sw[1]})"></div>
       <div class="u">{esc(eti)}</div>
       <div class="ct">{esc(p["titulo"])}</div>
-      <div class="ce">{esc(p["enfoque"])}</div>
       <div class="cd">{esc(p["descripcion"])}</div>
-      <div class="cp">{esc(" · ".join(p["puntos"]))}</div>
       <div class="chip">{chip} →</div>
     </a></div>'''
 REP = """<!-- repaso:inicio -->
-<section><div class="sect"><div class="sk">Proyectos<small>apoyo a los equipos</small></div><h2>Apoyo a los proyectos finales</h2><p>Herramientas para planear la medición, caracterizar el montaje y analizar los datos de cada equipo.</p></div>
+<section><div class="sect"><div class="sk">TRANSVERSALES</div><h2>Proyectos y repaso</h2><p>Herramientas para planear, caracterizar y analizar las mediciones de los proyectos finales, y problemas con datos nuevos para repasar las unidades 1 a 8.</p></div>
 <div class="grid">
-""" + "\n".join(_card_extra(f, "Proyectos · apoyo", "Abrir la herramienta") for f in T["proyectos"]["paginas"]) + """
-</div>
-</section>
-<section><div class="sect"><div class="sk">Repaso<small>unidades 1 a 8</small></div><h2>Preparación para el examen final</h2><p>Problemas de todas las unidades con datos nuevos cada vez y comprobación inmediata.</p></div>
-<div class="grid">
-""" + _card_extra("autoevaluacion.html", "Repaso · unidades 1 a 8", "Abrir la autoevaluación") + """
+""" + "\n".join(_card_extra(f, "Proyectos · apoyo", "Abrir la herramienta") for f in T["proyectos"]["paginas"]) + "\n" + _card_extra("autoevaluacion.html", "Repaso · unidades 1 a 8", "Abrir la autoevaluación") + """
 </div>
 </section>
 <!-- repaso:fin -->
@@ -438,7 +429,7 @@ open(os.path.join(D, "README.md"), "w", encoding="utf-8").write(README)
 def zen(a):
     a = a.replace("Colección de doce exploradores interactivos", "Colección de diecinueve exploradores interactivos y un tutorial de medición").replace("Colección de dieciséis exploradores", "Colección de diecinueve exploradores")
     if "analogías electromecánicas" not in a:
-        a = a.replace(" Recurso educativo abierto.", " La versión 1.7 añade el cuaderno de bolsillo en PDF. La versión 1.6 añade cuatro herramientas de apoyo a los proyectos (sensores del teléfono, rigidez, bobina e imán, análisis de datos). La versión 1.5 añade una autoevaluación con problemas de las unidades 1 a 8 para preparar el examen final. La versión 1.4 añade esfuerzos normales y cortantes directos en una unión con pernos (U5), pérdida por transmisión sonora de un panel (U6) y campo libre, campo reverberante y cámaras anecoicas (U6). Recurso educativo abierto.", 1)
+        a = a.replace(" Recurso educativo abierto.", " La versión 1.8 unifica la estructura del índice con la del portal de Teoría Electromagnética y añade íconos y títulos de pestaña. La versión 1.7 añade el cuaderno de bolsillo en PDF. La versión 1.6 añade cuatro herramientas de apoyo a los proyectos (sensores del teléfono, rigidez, bobina e imán, análisis de datos). La versión 1.5 añade una autoevaluación con problemas de las unidades 1 a 8 para preparar el examen final. La versión 1.4 añade esfuerzos normales y cortantes directos en una unión con pernos (U5), pérdida por transmisión sonora de un panel (U6) y campo libre, campo reverberante y cámaras anecoicas (U6). Recurso educativo abierto.", 1)
         a = a.replace(" La versión 1.4 añade", " La versión 1.3 añade analogías electromecánicas (U2), transmisibilidad, aislamiento y desbalance rotatorio (U6), extracción de parámetros modales de una función de respuesta en frecuencia (U7), ensayo de choque y espectro de respuesta (U7) y un tutorial para medir un decaimiento libre con Phyphox y analizarlo en Python (U7). Recurso educativo abierto.", 1)
     return a
 cambia(".zenodo.json", zen)

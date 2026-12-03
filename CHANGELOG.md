@@ -2,6 +2,15 @@
 
 La numeración sigue las etiquetas (*tags*) de GitHub, que son las versiones archivadas en Zenodo. El DOI de concepto [10.5281/zenodo.23422993](https://doi.org/10.5281/zenodo.23422993) (citar «todas las versiones») resuelve siempre a la más reciente.
 
+## [1.8] · 2026-12-03 · DOI de versión: se anota al publicar la *release* v1.8 en Zenodo
+
+### Estructura y pestañas del navegador (alineadas con el portal de Teoría Electromagnética)
+- Ícono propio (`favicon.svg`, PNG de 16, 32, 180, 192 y 512 px, `site.webmanifest`), `theme-color` y vista previa `og-image.png` en las 27 páginas.
+- Título de pestaña uniforme: «Tema · Tipo · Vibraciones»; rótulo de cabecera «Vibraciones · Unidad N · tema X · Pilar K».
+- Índice: sección «Para leer y practicar» (cuaderno) al inicio, tarjetas en el formato del portal de TEM, ruta sugerida dentro de Fundamentos, subtemas plegables y sección única «Transversales». Barra lateral con nombres de página anterior y siguiente en dos líneas.
+- Corrige la leyenda «(Versión 1.N)» del pie, que se quedaba en 1.6.
+- Nuevos `herramientas/estructura_tem.py` y `herramientas/add_pestanas.py` (idempotentes); `integra2.py` y `add_cuaderno.py` actualizados.
+
 ## [1.7] · 2026-12-02 · DOI de versión: se anota al publicar la *release* v1.7 en Zenodo
 
 ### Cuaderno de bolsillo

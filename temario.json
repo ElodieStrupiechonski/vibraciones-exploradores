@@ -1,7 +1,7 @@
 {
  "curso": "Vibraciones",
  "programa": "Licenciatura en Ingeniería Aeroespacial · ENES Juriquilla, UNAM",
- "actualizado": "2026-11-25",
+ "actualizado": "2026-12-03",
  "nota": "Fuente única del panel de navegación, del índice, del mapa del sitio y de los metadatos. Para añadir un explorador: 1) registrarlo en 'paginas', 2) listarlo en la unidad (o en 'fundamentos') en el orden del programa, 3) ejecutar integra2.py.",
  "paginas": {
   "complejos_interactivo.html": {
@@ -624,13 +624,13 @@
     "1.2 Frecuencias naturales, amortiguamiento, sistemas rotatorios, vibración libre y forzada"
    ],
    "paginas": [],
-   "pendientes": "1.1 (conceptos generales de ruido y vibraciones)",
    "remite": "Esta unidad se apoya en los pilares de fundamentos (vibración libre, frecuencia natural, amortiguamiento) y, para los sistemas rotatorios del tema 1.2, en el explorador de transmisibilidad y desbalance.",
    "remite_a": [
     "edo3_interactivo.html",
     "edo_interactivo.html",
     "transmisibilidad_interactivo.html"
-   ]
+   ],
+   "pendientes": "1.1 (conceptos generales de ruido y vibraciones)"
   },
   {
    "n": 2,
